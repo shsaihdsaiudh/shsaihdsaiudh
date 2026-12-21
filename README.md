@@ -2,7 +2,7 @@
   <samp>
     <b>Yeyuan Yang</b> · 杨晔塬<br />
     ML systems · distributed training · GPU / AI infra<br />
-    UESTC, Chengdu · Open to ML Systems / AI Infra roles · <a href="mailto:2776079516@qq.com">email</a>
+    UESTC (Class of 2028), Chengdu · Open to ML Systems / AI Infra roles · <a href="mailto:2776079516@qq.com">email</a>
   </samp>
 </p>
 
