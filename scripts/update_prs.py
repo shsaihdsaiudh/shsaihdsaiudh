@@ -784,10 +784,28 @@ def replace_marker_section(content: str, marker_name: str, body: str) -> str:
     return pattern.sub(f"{start}\n{body}\n{end}", content, count=1)
 
 
-def update_readme(readme_path: Path, bars_md: str, merged_cards_html: str) -> None:
+ASSET_URL_RE = re.compile(
+    r'(?P<attr>\b(?:src|srcset)=")'
+    r'(?:\./|https://cdn\.jsdelivr\.net/gh/[^/"\s]+/[^/"\s]+@[^/"\s]+/)'
+    r'(?P<path>assets/(?:prs|logos)/[^"\s]+\.svg")'
+)
+
+
+def rewrite_readme_asset_urls(content: str, cdn_base: str) -> str:
+    prefix = cdn_base.rstrip("/") + "/" if cdn_base else "./"
+    return ASSET_URL_RE.sub(rf"\g<attr>{prefix}\g<path>", content)
+
+
+def update_readme(
+    readme_path: Path,
+    bars_md: str,
+    merged_cards_html: str,
+    cdn_base: str = "",
+) -> None:
     content = readme_path.read_text(encoding="utf-8")
     updated = replace_marker_section(content, "MERGED-PRS", bars_md)
     updated = replace_marker_section(updated, "MERGED-CARDS", merged_cards_html)
+    updated = rewrite_readme_asset_urls(updated, cdn_base)
     readme_path.write_text(updated, encoding="utf-8")
 
 
@@ -821,11 +839,35 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--exclude-repos", default="", help="Comma-separated owner/repo list to exclude.")
     parser.add_argument("--max-repos", type=int, default=0, help="Maximum repositories in bar table (0 = all).")
+    parser.add_argument(
+        "--cdn-base",
+        default="",
+        help="Optional CDN root prefix (e.g. https://cdn.jsdelivr.net/gh/owner/repo@<sha>) for README asset URLs.",
+    )
+    parser.add_argument(
+        "--rewrite-cdn-only",
+        action="store_true",
+        default=False,
+        help="Only rewrite README asset URLs using --cdn-base without fetching GitHub API or writing SVGs.",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
+    readme_path = Path(args.readme)
+
+    if args.rewrite_cdn_only:
+        if not readme_path.exists():
+            print(f"Error: {readme_path} does not exist.", file=sys.stderr)
+            return 1
+        content = readme_path.read_text(encoding="utf-8")
+        updated = rewrite_readme_asset_urls(content, args.cdn_base)
+        readme_path.write_text(updated, encoding="utf-8")
+        target = args.cdn_base.rstrip("/") + "/" if args.cdn_base else "./"
+        print(f"Rewrote asset URLs in {readme_path} to {target}")
+        return 0
+
     token = get_github_token()
     exclude_repos = {r.strip().lower() for r in args.exclude_repos.split(",") if r.strip()}
     notes_cfg = load_notes_config(Path(args.notes))
@@ -849,9 +891,8 @@ def main() -> int:
     bars_md = render_bars_section(data, svg_rel_dir=svg_rel_dir)
     merged_cards_html = render_pr_cards_html(data["merged_prs"], svg_rel_dir=svg_rel_dir)
 
-    readme_path = Path(args.readme)
     if readme_path.exists():
-        update_readme(readme_path, bars_md, merged_cards_html)
+        update_readme(readme_path, bars_md, merged_cards_html, cdn_base=args.cdn_base)
 
     if args.json_out:
         out_path = Path(args.json_out)
