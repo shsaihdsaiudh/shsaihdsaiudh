@@ -1,0 +1,33 @@
+{
+  "core_owners": [
+    "deepspeedai",
+    "nvidia-nemo",
+    "nvidia",
+    "tencentcloud"
+  ],
+  "notes": {
+    "deepspeedai/DeepSpeed#9368": "Frees forward outputs on the last pipeline stage immediately after backward, avoiding lingering tail-stage activations across microbatches.",
+    "NVIDIA-NeMo/Automodel#5413": "Enables <code>cp_ring_degree=2</code> for diffusion context parallel, extending ring attention to distributed diffusion training.",
+    "NVIDIA-NeMo/Automodel#4834": "Checkpoints every Nemotron-v3 block cleanly when expert parallelism is disabled, fixing the non-EP activation checkpointing path.",
+    "TencentCloud/CubeSandbox#1619": "Introduces an extensible Go scheduler plugin framework and scheduling-quality evaluation suite for CubeMaster.",
+    "TencentCloud/CubeSandbox#765": "Adds a Claude Code integration guide with end-to-end runnable configuration examples.",
+    "AIDotNet/OpenDeepWiki#384": "Loads nested <code>.env</code> keys properly and repairs stale wiki model bindings at startup.",
+    "whiteguo233/OpenBiliClaw#5": "Adds structured JSON mode support for Gemini reasoning models.",
+    "deepspeedai/DeepSpeed#9390": "Defers IPG bucket allocation in ZeRO-1 until the reduction boundary.",
+    "huggingface/diffusers#15726": "Fixes LTX-2 dual-stream <code>_cp_plan</code> and Ulysses 4-D <code>attn_mask</code> head sharding under context parallel.",
+    "huggingface/diffusers#15688": "Fixes repeated <code>ctx.saved_tensors</code> unpack in <code>TemplatedRingAttention.backward</code> under activation checkpointing.",
+    "verl-project/verl#9173": "Adds a <code>sharded_p2p</code> checkpoint engine for SGLang 1.0 using <code>named_tensors</code>.",
+    "NVIDIA/Megatron-LM#10207": "Supports checkpoint save and resume for file-backed optimizer state.",
+    "NVIDIA/Megatron-LM#10144": "Supports applying router weights during MoE FP32 combine.",
+    "NVIDIA/Megatron-LM#9539": "Overlaps the HFSDP DP-outer all-gather with DP-inner all-gathers in MFSDP.",
+    "NVIDIA-NeMo/Automodel#5383": "Threads <code>MeshContext</code> cleanly through Megatron-FSDP.",
+    "NVIDIA-NeMo/RL#5327": "Preserves the NUMA memory policy when CPU pinning fails.",
+    "NVIDIA-NeMo/RL#5325": "Adds activation CPU offload for FSDP2 training.",
+    "NVIDIA-NeMo/RL#5311": "Offloads Megatron optimizer state through reusable pinned buffers.",
+    "NVIDIA-NeMo/RL#5303": "Freezes long-lived worker setup objects to reduce GC pause overhead.",
+    "InfiniTensor/InfiniCore#1568": "Adds FP8 blockwise dequantize/GEMM operators and FP8 (E4M3) KV cache support in paged attention.",
+    "InfiniTensor/InfiniLM#586": "Adds FP8 blockwise weight quantization and FP8 (E4M3) KV cache support.",
+    "InfiniTensor/InfiniCore#1567": "Adds a fused per-head <code>rms_norm_rope</code> operator for CPU and NVIDIA backends.",
+    "InfiniTensor/InfiniLM#585": "Improves Qwen3 offline inference with hybrid attention, fused <code>rms_norm_rope</code>, chunked prefill, and prompt-lookup speculative decoding."
+  }
+}

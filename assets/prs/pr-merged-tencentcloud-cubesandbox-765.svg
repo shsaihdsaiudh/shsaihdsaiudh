@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124" height="26" viewBox="0 0 124 26" role="img" aria-label="merged #765">
+  <rect x="0" y="0" width="74" height="26" fill="#21262d" />
+  <rect x="74" y="0" width="50" height="26" fill="#8957e5" />
+  <g transform="translate(8, 6.5) scale(0.8125)" fill="#e6edf3"><path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.736 5.736 0 0 1 5 7.9v3.154a.25.25 0 0 1-.427.177L2.254 9.427a.25.25 0 0 1 0-.354l2.319-2.32a.25.25 0 0 1 .427.177Zm-.707 1.442a2.75 2.75 0 0 1 0-3.792L7.283 1.08a.25.25 0 0 1 .427.177V4.75A4.25 4.25 0 0 1 11.75 9h1.378a2.251 2.251 0 1 0 0-1.5H11.75A5.736 5.736 0 0 0 7.9 5H5.743ZM3.56 7.25a.25.25 0 0 0-.427-.177L.814 9.323a.25.25 0 0 0 0 .354l2.319 2.32a.25.25 0 0 0 .427-.177V7.25Zm2.94 3.5a.25.25 0 0 0-.427-.177l-2.32 2.319a.25.25 0 0 0 0 .354l2.32 2.319a.25.25 0 0 0 .427-.177v-4.486Z"/></g>
+  <text x="26" y="17" text-anchor="start" font-family="Verdana, Geneva, DejaVu Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="400" fill="#e6edf3">merged</text>
+  <text x="99.0" y="17" text-anchor="middle" font-family="Verdana, Geneva, DejaVu Sans, -apple-system, BlinkMacSystemFont, sans-serif" font-size="11" font-weight="600" fill="#ffffff">#765</text>
+</svg>
