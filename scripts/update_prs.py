@@ -474,16 +474,8 @@ def write_static_ui_svgs(svg_dir: Path) -> None:
         (svg_dir / fname).write_text(generate_section_pill_svg(label, "#484f58", height=24), encoding="utf-8")
 
     # Monochrome Infra Tools badges (no loud blue or neon dots)
-    (svg_dir / "tool-stack-cuda.svg").write_text(
-        generate_org_badge_svg("cuda-vllm", "CUDA · vLLM", "#8b949e", height=26),
-        encoding="utf-8",
-    )
     (svg_dir / "tool-stack-python.svg").write_text(
         generate_org_badge_svg("python-trace", "Python · Trace", "#8b949e", height=26),
-        encoding="utf-8",
-    )
-    (svg_dir / "tool-repo-vram.svg").write_text(
-        generate_split_badge_svg("repo", "-62% VRAM", "#30363d", left_color="#21262d", left_w=58, height=26, icon_path=REPO_OCTICON),
         encoding="utf-8",
     )
     (svg_dir / "tool-repo-oss.svg").write_text(

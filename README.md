@@ -150,18 +150,6 @@
 <table>
   <tr>
     <td>
-      <a href="https://github.com/shsaihdsaiudh/cuda-graph-manager"><strong>shsaihdsaiudh/cuda-graph-manager</strong></a><br/>
-      Workload-aware CUDA Graph manager for vLLM that cuts graph VRAM by 62% at parity decode latency under a fixed memory budget.
-    </td>
-    <td align="center" width="150">
-      <img src="https://cdn.jsdelivr.net/gh/shsaihdsaiudh/shsaihdsaiudh@6038273fbc72a709a0fe03b532a42e0b31cb5c9a/assets/prs/tool-stack-cuda.svg" alt="CUDA · vLLM" height="26" />
-    </td>
-    <td align="right" width="150">
-      <a href="https://github.com/shsaihdsaiudh/cuda-graph-manager"><img src="https://cdn.jsdelivr.net/gh/shsaihdsaiudh/shsaihdsaiudh@6038273fbc72a709a0fe03b532a42e0b31cb5c9a/assets/prs/tool-repo-vram.svg" alt="repo -62% VRAM" height="26" /></a>
-    </td>
-  </tr>
-  <tr>
-    <td>
       <a href="https://github.com/shsaihdsaiudh/py-trace-diff"><strong>shsaihdsaiudh/py-trace-diff</strong></a><br/>
       Zero-dependency structural Python call-chain diff with a synchronized dual timeline for PyTorch and Perfetto traces.
     </td>
