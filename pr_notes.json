@@ -5,7 +5,12 @@
     "nvidia",
     "tencentcloud"
   ],
+  "exclude_repos": [
+    "AIDotNet/OpenDeepWiki",
+    "whiteguo233/OpenBiliClaw"
+  ],
   "notes": {
+    "deepspeedai/DeepSpeed#9434": "Routes DeepCompile AutoTP custom ops through per-engine <code>group_name</code> resolution instead of process-wide globals, enabling compiled multi-layout AutoTP.",
     "deepspeedai/DeepSpeed#9368": "Frees forward outputs on the last pipeline stage immediately after backward, avoiding lingering tail-stage activations across microbatches.",
     "NVIDIA-NeMo/Automodel#5413": "Enables <code>cp_ring_degree=2</code> for diffusion context parallel, extending ring attention to distributed diffusion training.",
     "NVIDIA-NeMo/Automodel#4834": "Checkpoints every Nemotron-v3 block cleanly when expert parallelism is disabled, fixing the non-EP activation checkpointing path.",

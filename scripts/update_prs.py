@@ -172,16 +172,21 @@ def fetch_repo_metadata(repo: str, token: str | None) -> dict[str, Any]:
 
 def load_notes_config(notes_path: Path) -> dict[str, Any]:
     if not notes_path.exists():
-        return {"core_owners": list(DEFAULT_CORE_OWNERS), "notes": {}}
+        return {"core_owners": list(DEFAULT_CORE_OWNERS), "exclude_repos": [], "notes": {}}
     try:
         cfg = json.loads(notes_path.read_text(encoding="utf-8"))
         return {
             "core_owners": [o.lower() for o in cfg.get("core_owners", list(DEFAULT_CORE_OWNERS))],
+            "exclude_repos": [
+                r.strip().lower()
+                for r in cfg.get("exclude_repos", [])
+                if isinstance(r, str) and r.strip()
+            ],
             "notes": cfg.get("notes") or {},
         }
     except (OSError, json.JSONDecodeError) as exc:
         print(f"Warning: failed to load {notes_path}: {exc}", file=sys.stderr)
-        return {"core_owners": list(DEFAULT_CORE_OWNERS), "notes": {}}
+        return {"core_owners": list(DEFAULT_CORE_OWNERS), "exclude_repos": [], "notes": {}}
 
 
 def slugify_repo(repo: str) -> str:
@@ -869,8 +874,9 @@ def main() -> int:
         return 0
 
     token = get_github_token()
-    exclude_repos = {r.strip().lower() for r in args.exclude_repos.split(",") if r.strip()}
     notes_cfg = load_notes_config(Path(args.notes))
+    cli_exclude_repos = {r.strip().lower() for r in args.exclude_repos.split(",") if r.strip()}
+    exclude_repos = set(notes_cfg.get("exclude_repos", [])) | cli_exclude_repos
 
     data = build_data(
         username=args.username,
